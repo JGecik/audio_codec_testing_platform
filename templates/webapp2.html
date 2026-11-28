@@ -94,11 +94,81 @@
             <h3 class="text-sm font-semibold text-gray-700 mb-2">Waveforms</h3>
             <canvas id="waveformCanvas" class="w-full h-24 bg-gray-900 rounded-lg"></canvas>
         </div>
+        <div id="codecsWaveformsContainer" class="mt-8"></div>
     </div>
 </div>
 
 <!-- JavaScript logic thingy-->
 <script>
+
+    function renderWaveform(canvasId, waveforms, duration, label) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = canvas.clientWidth || 600;
+        canvas.height = canvas.clientHeight || 140;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const paddingLeft = 40;
+        const paddingBottom = 25;
+        const paddingTop = 15;
+        const paddingRight = 15;
+
+        const graphWidth = canvas.width - paddingLeft - paddingRight;
+        const graphHeight = canvas.height - paddingTop - paddingBottom;
+        const centerY = paddingTop + graphHeight / 2;
+
+
+        ctx.strokeStyle = '#374151';
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '10px sans-serif';
+
+        ctx.beginPath();
+        ctx.setLineDash([2, 2]);
+        ctx.moveTo(paddingLeft, centerY);
+        ctx.lineTo(canvas.width - paddingRight, centerY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('1.0', paddingLeft - 5, paddingTop);
+        ctx.fillText('0.0', paddingLeft - 5, centerY);
+        ctx.fillText('-1.0', paddingLeft - 5, paddingTop + graphHeight);
+
+
+        ctx.beginPath();
+        ctx.moveTo(paddingLeft, paddingTop + graphHeight);
+        ctx.lineTo(canvas.width - paddingRight, paddingTop + graphHeight);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('0s', paddingLeft, paddingTop + graphHeight + 5);
+        ctx.fillText(`${(duration || 0).toFixed(1)}s`, canvas.width - paddingRight, paddingTop + graphHeight + 5);
+
+
+        if (waveforms && waveforms.length > 0) {
+            ctx.fillStyle = label === 'Original' ? '#3b82f6' : '#10b981';
+            const step = graphWidth / waveforms.length;
+            let x = paddingLeft;
+
+            waveforms.forEach(val => {
+                const barHeight = Math.abs(val) * (graphHeight / 2);
+                ctx.fillRect(x, centerY - barHeight, Math.max(step, 1), barHeight * 2);
+                x += step;
+            });
+        } else {
+            ctx.fillStyle = '#9ca3af';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('No data', canvas.width / 2, centerY);
+        }
+    }
+
+
     document.getElementById('uploadForm').addEventListener('submit', async function(e) {
         e.preventDefault();
 
@@ -106,10 +176,9 @@
         const resultsSection = document.getElementById('resultsSection');
         const submitBtn = document.getElementById('submitBtn');
 
-
         statusEl.classList.remove('hidden', 'text-red-600', 'text-green-600');
         statusEl.classList.add('text-blue-600');
-        statusEl.textContent = "Loading...";
+        statusEl.textContent = "Converting and analysing please wait...";
 
         resultsSection.classList.add('hidden');
         submitBtn.disabled = true;
@@ -125,8 +194,7 @@
 
             if (!response.ok) {
                 const errData = await response.json();
-
-                statusEl.textContent = errData.detail || "Error converting file.";
+                statusEl.textContent = errData.detail || "Error processing data.";
                 statusEl.classList.remove('text-blue-600');
                 statusEl.classList.add('text-red-600');
                 submitBtn.disabled = false;
@@ -136,31 +204,40 @@
 
             const data = await response.json();
 
-
-
-
-            statusEl.textContent = "File successfully analysed and converted";
+            statusEl.textContent = "Converted and analysed successfully";
             statusEl.classList.remove('text-blue-600');
             statusEl.classList.add('text-green-600');
 
 
+            resultsSection.classList.remove('hidden');
+
+
             const orig = data.original;
             document.getElementById('originalInfo').innerHTML = `
-                    <div><strong>Name:</strong> <br>${orig.name}</div>
-                    <div><strong>Size:</strong> <br>${orig.size_kb} KB</div>
-                    <div><strong>Length:</strong> <br>${orig.duration.toFixed(2)} s</div>
-                    <div><strong>Bitrate:</strong> <br>${orig.bitrate} kbps</div>
-                `;
+                <div><strong>Name:</strong> <br>${orig.name}</div>
+                <div><strong>Size:</strong> <br>${orig.size_kb} KB</div>
+                <div><strong>Length:</strong> <br>${orig.duration.toFixed(2)} s</div>
+                <div><strong>Bitrate:</strong> <br>${orig.bitrate} kbps</div>
+            `;
 
+
+            renderWaveform('waveformCanvas', orig.waveforms, orig.duration, 'Originál');
 
 
             const tbody = document.getElementById('resultsTableBody');
             tbody.innerHTML = '';
 
-            data.links.forEach(item => {
-                const row = document.createElement('tr');
-                row.className = "hover:bg-gray-50 transition-colors";
-                row.innerHTML = `
+            const items = data.links || [];
+
+            const codecsWaveformsContainer = document.getElementById('codecsWaveformsContainer');
+            if (codecsWaveformsContainer) {
+                codecsWaveformsContainer.innerHTML = '<h3 class="text-lg font-bold text-gray-800 mb-4">Waveform comparison</h3>';
+
+                data.links.forEach((item, index) => {
+
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-gray-50 transition-colors";
+                    row.innerHTML = `
                         <td class="p-3 font-semibold uppercase">${item.format}</td>
                         <td class="p-3"><span class="px-2 py-1 rounded text-xs ${item.type === 'lossless' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">${item.type}</span></td>
                         <td class="p-3">${item.bitrate} kbps</td>
@@ -172,45 +249,26 @@
                             </a>
                         </td>
                     `;
-                tbody.appendChild(row);
-            });
+                    tbody.appendChild(row);
 
 
-            resultsSection.classList.remove('hidden');
+                    const canvasId = `codecCanvas_${index}`;
+                    const card = document.createElement('div');
+                    card.className = "bg-white border border-gray-100 rounded-xl p-4 mb-4 shadow-sm";
+                    card.innerHTML = `
+                        <h4 class="text-sm font-semibold text-gray-700 mb-2 uppercase">Codec: ${item.format} (${item.bitrate} kbps)</h4>
+                        <canvas id="${canvasId}" class="w-full h-32 bg-gray-900 rounded-lg"></canvas>
+                    `;
+                    codecsWaveformsContainer.appendChild(card);
 
 
-            const canvas = document.getElementById('waveformCanvas');
-            const ctx = canvas.getContext('2d');
-
-
-            canvas.width = canvas.clientWidth;
-            canvas.height = canvas.clientHeight;
-
-            const waveforms = data.original.waveforms || [];
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (waveforms.length > 0) {
-                ctx.fillStyle = '#3b82f6'; 
-                const barWidth = canvas.width / waveforms.length;
-                let x = 0;
-
-                waveforms.forEach(val => {
-
-                    const barHeight = Math.abs(val) * canvas.height;
-                    ctx.fillRect(x, (canvas.height - barHeight) / 2, Math.max(barWidth - 0.5, 1), barHeight);
-                    x += barWidth;
+                    renderWaveform(canvasId, item.waveforms, orig.duration, item.format);
                 });
-            } else {
-                ctx.fillStyle = '#9ca3af';
-                ctx.font = '12px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('No wave data', canvas.width / 2, canvas.height / 2);
             }
 
-
         } catch (error) {
-            console.error("Connection error", error);
-            statusEl.textContent = "Could not connect to the server.";
+            console.error("Connection error:", error);
+            statusEl.textContent = "Couldn't connect to the server";
             statusEl.classList.remove('text-blue-600');
             statusEl.classList.add('text-red-600');
         } finally {

@@ -43,7 +43,7 @@ def convert_audio_file(input_path, output_folder, base_filename, selected_codecs
             'type': cfg['type'],
             'url': f"/download/{output_name}",
             'filename': output_name,
-            'waveform': audio_info['waveforms'],
+            'waveforms': audio_info['waveforms'],
             'duration': audio_info['duration'],
             'sample_rate': audio_info['sample_rate'],
             'size_kb': file_size_kb,
