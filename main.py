@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from typing import List
 import traceback
 
-from visual_data import audio_data
+from visual_data import audio_data, get_audio_bitrate
 from convert_audio import convert_audio_file
 
 app = FastAPI(title="Audio Codec Testing Platform")
@@ -50,7 +50,7 @@ async def convert_audio(
             )
 
         original_size_kb = round(os.path.getsize(input_path) / 1024, 2)
-        original_bitrate = original_info.get('bitrate', '1411')
+        original_bitrate = get_audio_bitrate(input_path)
 
         download_links = convert_audio_file(
             input_path=input_path,
@@ -66,7 +66,8 @@ async def convert_audio(
                 "duration": original_info["duration"],
                 "sample_rate": original_info["sample_rate"],
                 "bitrate": original_bitrate,
-                "waveforms": original_info["waveforms"]
+                "waveforms": original_info["waveforms"],
+                "spectrogram": original_info["spectrogram"]
             },
             "links": download_links
         }

@@ -1,6 +1,6 @@
 import os
 import ffmpeg
-from visual_data import audio_data
+from visual_data import audio_data, get_audio_bitrate
 
 SUPPORTED_CODECS = {
     'mp3': {'codec': 'libmp3lame', 'container': 'mp3', 'type': 'lossy'},
@@ -35,7 +35,7 @@ def convert_audio_file(input_path, output_folder, base_filename, selected_codecs
         if savings_percent < 0:
             savings_percent = 0.0
         audio_info = audio_data(output_path)
-        bitrate = audio_info.get('bitrate', 'N/A')
+        bitrate = get_audio_bitrate(output_path)
 
         download_links.append({
             'format': cfg['container'],
@@ -44,11 +44,12 @@ def convert_audio_file(input_path, output_folder, base_filename, selected_codecs
             'url': f"/download/{output_name}",
             'filename': output_name,
             'waveforms': audio_info['waveforms'],
+            'spectrogram': audio_info['spectrogram'],
             'duration': audio_info['duration'],
             'sample_rate': audio_info['sample_rate'],
             'size_kb': file_size_kb,
             'savings_percent': savings_percent,
-            'bitrate': bitrate
+            'bitrate': bitrate,
         })
 
     return download_links
