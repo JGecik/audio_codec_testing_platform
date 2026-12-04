@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5159e83-bebf-4c38-ace0-b5acf50339ed" name="Changes" comment="Last fix hopefully">
+    <list default="true" id="b5159e83-bebf-4c38-ace0-b5acf50339ed" name="Changes" comment="Added spectrograms and cleaned up frontend">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/convert_audio.py" beforeDir="false" afterPath="$PROJECT_DIR$/convert_audio.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/webapp2.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/webapp2.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/visual_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/visual_data.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -49,7 +47,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/JGecik/audio_codec_testing_platform&quot;,
-    &quot;accountId&quot;: &quot;8be12fee-8f7d-4b27-bc83-6c890e1f3d69&quot;
+    &quot;accountId&quot;: &quot;23f74c37-7852-4723-ab68-6763eb98d591&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -58,61 +56,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000607246" />
-      <entry key="S5" value="1.000205752845033" />
-      <entry key="S10" value="1.0143440874590561" />
-      <entry key="S30" value="1.2429727905036851" />
-      <entry key="S60" value="1.4929227023618257" />
-      <entry key="M2" value="1.7020845407512017" />
-      <entry key="M5" value="1.868072091913462" />
-      <entry key="M10" value="1.9325903715391899" />
-      <entry key="M15" value="1.9823077409558563" />
-      <entry key="M30" value="3.3600335807391013" />
-      <entry key="H1" value="14.091848007195043" />
-      <entry key="H2" value="39.84414613539647" />
-      <entry key="H4" value="72.67534504898933" />
-      <entry key="D1" value="263.9855044915231" />
-      <entry key="W1" value="420.3184916549781" />
+      <entry key="MS100" value="1.000000000096036" />
+      <entry key="MS500" value="1.0138047715186276" />
+      <entry key="S2" value="1.7919731592048627" />
+      <entry key="S5" value="3.8956483210396944" />
+      <entry key="S10" value="6.7239354219147405" />
+      <entry key="S30" value="11.494516697073465" />
+      <entry key="S60" value="13.578855640055437" />
+      <entry key="M2" value="15.095196669364517" />
+      <entry key="M5" value="16.522242506764293" />
+      <entry key="M10" value="17.186132260878782" />
+      <entry key="M15" value="17.461404072743544" />
+      <entry key="M30" value="18.96999336779731" />
+      <entry key="H1" value="29.4091419961339" />
+      <entry key="H2" value="54.91148007044005" />
+      <entry key="H4" value="87.82964693437052" />
+      <entry key="D1" value="279.4762442551318" />
+      <entry key="W1" value="436.20272718243683" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="4.71967922397E-313" />
-      <entry key="S30" value="1.0987605778730668E-104" />
-      <entry key="S60" value="1.455018503418442E-52" />
-      <entry key="M2" value="1.69768301308532E-26" />
-      <entry key="M5" value="7.464888445735452E-11" />
-      <entry key="M10" value="1.2779669135558054E-5" />
-      <entry key="M15" value="7.550884437657213E-4" />
-      <entry key="M30" value="0.04975900915228969" />
-      <entry key="H1" value="0.43291848947446004" />
-      <entry key="H2" value="1.3058314660489014" />
-      <entry key="H4" value="2.3147700129259747" />
-      <entry key="D1" value="5.445994254379031" />
-      <entry key="W1" value="7.516541274181496" />
+      <entry key="S10" value="2.8587E-320" />
+      <entry key="S30" value="4.315102030773516E-107" />
+      <entry key="S60" value="9.118271435264604E-54" />
+      <entry key="M2" value="4.249898942284269E-27" />
+      <entry key="M5" value="4.289751374559058E-11" />
+      <entry key="M10" value="9.687774251041073E-6" />
+      <entry key="M15" value="6.277702880789008E-4" />
+      <entry key="M30" value="0.045370460821696414" />
+      <entry key="H1" value="0.4133870502264726" />
+      <entry key="H2" value="1.2760347337337024" />
+      <entry key="H4" value="2.288208164797156" />
+      <entry key="D1" value="5.435528693895653" />
+      <entry key="W1" value="7.51447606866372" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9138314502294005" />
-      <entry key="MS500" value="0.9821395952633915" />
-      <entry key="S2" value="0.9955046782713737" />
-      <entry key="S5" value="0.9984043108035021" />
-      <entry key="S10" value="1.013412613128213" />
-      <entry key="S30" value="1.242498504371661" />
-      <entry key="S60" value="1.4925960348983414" />
-      <entry key="M2" value="1.7018837465015737" />
-      <entry key="M5" value="1.8679798822706142" />
-      <entry key="M10" value="1.932553762683429" />
-      <entry key="M15" value="1.9830106644646528" />
-      <entry key="M30" value="3.409374821280404" />
-      <entry key="H1" value="14.52320904049553" />
-      <entry key="H2" value="41.14771627928476" />
-      <entry key="H4" value="74.98810540000358" />
-      <entry key="D1" value="269.4304678698023" />
-      <entry key="W1" value="427.8348072630087" />
+      <entry key="MS100" value="1.8862072827689064E-10" />
+      <entry key="MS500" value="0.023625783446736513" />
+      <entry key="S2" value="1.1063262971614825" />
+      <entry key="S5" value="3.5244349333364466" />
+      <entry key="S10" value="6.5163093760356725" />
+      <entry key="S30" value="11.419497864367063" />
+      <entry key="S60" value="13.540516261141235" />
+      <entry key="M2" value="15.075776142150335" />
+      <entry key="M5" value="16.514389659289265" />
+      <entry key="M10" value="17.18219585230812" />
+      <entry key="M15" value="17.459380755411683" />
+      <entry key="M30" value="19.013678070798942" />
+      <entry key="H1" value="29.820389194345836" />
+      <entry key="H2" value="56.18497868940287" />
+      <entry key="H4" value="90.11570528676" />
+      <entry key="D1" value="284.9107168499631" />
+      <entry key="W1" value="443.716973760615" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -183,7 +181,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-PY-263.7307.351" />
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
       </set>
     </attachedChunks>
   </component>
@@ -215,7 +214,9 @@
       <workItem from="1795812538834" duration="786000" />
       <workItem from="1795814435894" duration="2596000" />
       <workItem from="1796067911265" duration="1685000" />
-      <workItem from="1796079315728" duration="7048000" />
+      <workItem from="1796079315728" duration="8158000" />
+      <workItem from="1796223983959" duration="1973000" />
+      <workItem from="1796325064091" duration="11237000" />
     </task>
     <task id="LOCAL-00001" summary="app">
       <option name="closed" value="true" />
@@ -264,10 +265,11 @@
     <MESSAGE value="presun z flask na fastapi, conversion percent feature, lossy/lossless a bitrate" />
     <MESSAGE value="Novy vzhlad a akceptovanie iba lossless" />
     <MESSAGE value="Last fix hopefully" />
-    <option name="LAST_COMMIT_MESSAGE" value="Last fix hopefully" />
+    <MESSAGE value="Added spectrograms and cleaned up frontend" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added spectrograms and cleaned up frontend" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/codec_platform_python$main.coverage" NAME="main Coverage Results" MODIFIED="1796167927179" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/codec_platform_python$main.coverage" NAME="main Coverage Results" MODIFIED="1796397626751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/codec_platform_python$visual_data.coverage" NAME="visual_data Coverage Results" MODIFIED="1793650314329" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
