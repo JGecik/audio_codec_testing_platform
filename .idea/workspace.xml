@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5159e83-bebf-4c38-ace0-b5acf50339ed" name="Changes" comment="Added spectrograms and cleaned up frontend">
+    <list default="true" id="b5159e83-bebf-4c38-ace0-b5acf50339ed" name="Changes" comment="lepsie porovnanie, lepsie nastavenia, darkmode only">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/convert_audio.py" beforeDir="false" afterPath="$PROJECT_DIR$/convert_audio.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/webapp2.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/webapp2.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/visual_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/visual_data.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,61 +54,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000096036" />
-      <entry key="MS500" value="1.0138047715186276" />
-      <entry key="S2" value="1.7919731592048627" />
-      <entry key="S5" value="3.8956483210396944" />
-      <entry key="S10" value="6.7239354219147405" />
-      <entry key="S30" value="11.494516697073465" />
-      <entry key="S60" value="13.578855640055437" />
-      <entry key="M2" value="15.095196669364517" />
-      <entry key="M5" value="16.522242506764293" />
-      <entry key="M10" value="17.186132260878782" />
-      <entry key="M15" value="17.461404072743544" />
-      <entry key="M30" value="18.96999336779731" />
-      <entry key="H1" value="29.4091419961339" />
-      <entry key="H2" value="54.91148007044005" />
-      <entry key="H4" value="87.82964693437052" />
-      <entry key="D1" value="279.4762442551318" />
-      <entry key="W1" value="436.20272718243683" />
+      <entry key="MS100" value="1.000000000275449" />
+      <entry key="MS500" value="1.0165333181886125" />
+      <entry key="S2" value="1.7819846107686135" />
+      <entry key="S5" value="3.4333601309731243" />
+      <entry key="S10" value="6.42649133790534" />
+      <entry key="S30" value="15.04296046786775" />
+      <entry key="S60" value="20.23826090662179" />
+      <entry key="M2" value="24.028930640934917" />
+      <entry key="M5" value="27.161133917134304" />
+      <entry key="M10" value="28.47644206300978" />
+      <entry key="M15" value="28.98062398485276" />
+      <entry key="M30" value="30.71351753018051" />
+      <entry key="H1" value="41.22873455350558" />
+      <entry key="H2" value="66.75773559089842" />
+      <entry key="H4" value="99.71176333243943" />
+      <entry key="D1" value="291.41681768419124" />
+      <entry key="W1" value="448.1895903850661" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="2.8587E-320" />
-      <entry key="S30" value="4.315102030773516E-107" />
-      <entry key="S60" value="9.118271435264604E-54" />
-      <entry key="M2" value="4.249898942284269E-27" />
-      <entry key="M5" value="4.289751374559058E-11" />
-      <entry key="M10" value="9.687774251041073E-6" />
-      <entry key="M15" value="6.277702880789008E-4" />
-      <entry key="M30" value="0.045370460821696414" />
-      <entry key="H1" value="0.4133870502264726" />
-      <entry key="H2" value="1.2760347337337024" />
-      <entry key="H4" value="2.288208164797156" />
-      <entry key="D1" value="5.435528693895653" />
-      <entry key="W1" value="7.51447606866372" />
+      <entry key="S10" value="4.763E-321" />
+      <entry key="S30" value="2.3736293522774712E-107" />
+      <entry key="S60" value="6.762751565919924E-54" />
+      <entry key="M2" value="3.660025083914543E-27" />
+      <entry key="M5" value="4.040864665685756E-11" />
+      <entry key="M10" value="9.402538099114745E-6" />
+      <entry key="M15" value="6.153867646677419E-4" />
+      <entry key="M30" value="0.04492073851303361" />
+      <entry key="H1" value="0.41133315473244464" />
+      <entry key="H2" value="1.2728608250621032" />
+      <entry key="H4" value="2.285360638294713" />
+      <entry key="D1" value="5.434400748470254" />
+      <entry key="W1" value="7.514253283848156" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.8862072827689064E-10" />
-      <entry key="MS500" value="0.023625783446736513" />
-      <entry key="S2" value="1.1063262971614825" />
-      <entry key="S5" value="3.5244349333364466" />
-      <entry key="S10" value="6.5163093760356725" />
-      <entry key="S30" value="11.419497864367063" />
-      <entry key="S60" value="13.540516261141235" />
-      <entry key="M2" value="15.075776142150335" />
-      <entry key="M5" value="16.514389659289265" />
-      <entry key="M10" value="17.18219585230812" />
-      <entry key="M15" value="17.459380755411683" />
-      <entry key="M30" value="19.013678070798942" />
-      <entry key="H1" value="29.820389194345836" />
-      <entry key="H2" value="56.18497868940287" />
-      <entry key="H4" value="90.11570528676" />
-      <entry key="D1" value="284.9107168499631" />
-      <entry key="W1" value="443.716973760615" />
+      <entry key="MS100" value="0.9659363291909117" />
+      <entry key="MS500" value="1.0095127909081647" />
+      <entry key="S2" value="1.7788830306886685" />
+      <entry key="S5" value="3.4208432628528924" />
+      <entry key="S10" value="6.3900261849575735" />
+      <entry key="S30" value="15.000532844896588" />
+      <entry key="S60" value="20.209125838569573" />
+      <entry key="M2" value="24.011819507287118" />
+      <entry key="M5" value="27.153572584174864" />
+      <entry key="M10" value="28.472537807849527" />
+      <entry key="M15" value="28.978584365584528" />
+      <entry key="M30" value="30.75674091975466" />
+      <entry key="H1" value="41.63792428889774" />
+      <entry key="H2" value="68.02805949755806" />
+      <entry key="H4" value="101.99497327468588" />
+      <entry key="D1" value="296.85016195916927" />
+      <entry key="W1" value="455.7036141004246" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -216,7 +214,8 @@
       <workItem from="1796067911265" duration="1685000" />
       <workItem from="1796079315728" duration="8158000" />
       <workItem from="1796223983959" duration="1973000" />
-      <workItem from="1796325064091" duration="11237000" />
+      <workItem from="1796325064091" duration="11679000" />
+      <workItem from="1796398134158" duration="5727000" />
     </task>
     <task id="LOCAL-00001" summary="app">
       <option name="closed" value="true" />
@@ -250,7 +249,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795901187807</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="lepsie porovnanie, lepsie nastavenia, darkmode only">
+      <option name="closed" value="true" />
+      <created>1796397761039</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796397761039</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,10 +273,11 @@
     <MESSAGE value="Novy vzhlad a akceptovanie iba lossless" />
     <MESSAGE value="Last fix hopefully" />
     <MESSAGE value="Added spectrograms and cleaned up frontend" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added spectrograms and cleaned up frontend" />
+    <MESSAGE value="lepsie porovnanie, lepsie nastavenia, darkmode only" />
+    <option name="LAST_COMMIT_MESSAGE" value="lepsie porovnanie, lepsie nastavenia, darkmode only" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/codec_platform_python$main.coverage" NAME="main Coverage Results" MODIFIED="1796397626751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/codec_platform_python$main.coverage" NAME="main Coverage Results" MODIFIED="1796497511311" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/codec_platform_python$visual_data.coverage" NAME="visual_data Coverage Results" MODIFIED="1793650314329" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
