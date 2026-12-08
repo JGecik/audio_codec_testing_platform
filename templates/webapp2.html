@@ -10,7 +10,6 @@
 
 <div class="max-w-7xl w-full bg-gray-900 rounded-2xl shadow-2xl p-8 border border-gray-800">
     <h1 class="text-3xl font-extrabold text-blue-400 mb-2 text-center">Audio Codec Testing Platform</h1>
-    <p class="text-gray-400 text-center mb-8">Advanced codec pairing, algorithmic latency, dual side-by-side comparison & spectral analysis</p>
 
     <form id="uploadForm" class="space-y-6">
         <div class="border-2 border-dashed border-gray-700 rounded-xl p-6 text-center hover:border-blue-500 transition-colors bg-gray-900/50">
@@ -120,7 +119,7 @@
                 <!-- WMA -->
                 <div class="border border-gray-800 p-4 rounded-xl bg-gray-800/40 space-y-3">
                     <label class="flex items-center space-x-2 font-semibold text-gray-200">
-                        <input type="checkbox" name="codecs" value="wma" class="codec-check rounded bg-gray-900 border-gray-700 text-blue-600 focus:ring-blue-500">
+                        <input type="checkbox" name="codecs" value="wma" checked class="codec-check rounded bg-gray-900 border-gray-700 text-blue-600 focus:ring-blue-500">
                         <span>WMA</span>
                     </label>
                     <div class="space-y-2 text-xs">
@@ -153,13 +152,8 @@
 
         <div id="originalInfo" class="bg-blue-950/40 border border-blue-900/50 rounded-xl p-4 text-sm text-blue-200 grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
 
-        <!-- Global Spectrogram Intensity Legend -->
-        <div class="text-xs bg-gray-800/60 p-3 rounded-xl flex flex-wrap justify-between items-center text-gray-300 gap-2 border border-gray-700/50">
-            <span><strong>Spectrogram Intensity Legend:</strong></span>
-            <span class="flex items-center space-x-1"><span class="w-3 h-3 bg-blue-600 inline-block rounded"></span><span>Low Energy / Noise</span></span>
-            <span class="flex items-center space-x-1"><span class="w-3 h-3 bg-yellow-400 inline-block rounded"></span><span>Medium Energy</span></span>
-            <span class="flex items-center space-x-1"><span class="w-3 h-3 bg-red-600 inline-block rounded"></span><span>High Energy / Peaks</span></span>
-        </div>
+
+
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
