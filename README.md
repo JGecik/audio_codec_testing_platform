@@ -10,6 +10,6 @@ uv run python main.py
 pip install fastapi uvicorn python-multipart ffmpeg-python librosa matplotlib numpy scipy soundfile
 python main.py
 
-'''
+```
 
 Po spustení servera je aplikácia dostupná vo webovom prehliadači na adrese http://localhost:8000.
